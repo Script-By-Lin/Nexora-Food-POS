@@ -518,7 +518,6 @@ export default function RootPage() {
           {/* Brand/logo top left */}
           <div className="relative z-10">
             <h1 className="text-3xl font-black text-white tracking-tight flex items-center gap-2 select-none">
-              <span className="bg-brand-active text-brand-primary w-8.5 h-8.5 rounded-xl flex items-center justify-center font-black text-lg shadow-md">N</span>
               Nexora<span className="text-brand-active">.</span>
             </h1>
           </div>
@@ -554,7 +553,6 @@ export default function RootPage() {
               {/* Show mobile branding only */}
               <div className="lg:hidden mb-6">
                 <h1 className="text-3xl font-black text-brand-text tracking-tight flex items-center gap-2">
-                  <span className="bg-brand-primary text-white w-8 h-8 rounded-xl flex items-center justify-center font-bold text-lg shadow-md">N</span>
                   Nexora<span className="text-brand-primary">.</span>
                 </h1>
               </div>
@@ -672,20 +670,20 @@ export default function RootPage() {
 
   // Main Nexora layout
   return (
-    <div className="min-h-screen bg-brand-bg text-brand-text flex transition-colors duration-300">
+    <div className="h-screen bg-brand-bg text-brand-text flex transition-colors duration-300 overflow-hidden">
       
       {/* 1. LEFT SIDEBAR (Nexora Theme - Hidden on Mobile) */}
-      <aside className="hidden md:flex w-72 bg-brand-sidebar rounded-r-[3.5rem] flex-col justify-between p-8 shrink-0 min-h-screen border-r border-brand-card/25 shadow-lg shadow-brand-text/5">
-        <div className="space-y-12">
+      <aside className="hidden md:flex w-64 bg-brand-sidebar rounded-r-[3.5rem] flex-col justify-between p-6 pb-6 shrink-0 h-screen border-r border-brand-card/25 shadow-lg shadow-brand-text/5 overflow-hidden">
+        <div className="space-y-8 flex-1 min-h-0 flex flex-col">
           {/* Logo */}
-          <div className="pl-3">
-            <h2 className="text-3xl font-black text-brand-text tracking-tight select-none">
+          <div className="pl-3 pt-2">
+            <h2 className="text-2xl font-black text-brand-text tracking-tight select-none">
               Nexora<span className="text-brand-primary">.</span>
             </h2>
           </div>
 
           {/* Navigation Links */}
-          <nav className="space-y-2.5">
+          <nav className="space-y-1.5 flex-1 overflow-y-auto">
             {[
               { id: 'dashboard', label: 'Dashboard', roles: ['ADMIN', 'STAFF', 'WAITER'], icon: (
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -719,7 +717,7 @@ export default function RootPage() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`w-full flex items-center gap-4 px-5 py-4 rounded-[1.25rem] text-sm font-bold tracking-wide transition-all ${
+                  className={`w-full flex items-center gap-4 px-4 py-3 rounded-[1.25rem] text-sm font-bold tracking-wide transition-all ${
                     isActive 
                       ? 'bg-brand-active text-brand-text shadow-sm shadow-brand-text/5' 
                       : 'text-brand-text/75 hover:bg-brand-active/30'
@@ -734,22 +732,24 @@ export default function RootPage() {
         </div>
 
         {/* Sidebar Footer / Logout */}
-        <button
-          onClick={handleLogout}
-          className="w-full flex items-center gap-4 px-5 py-4 rounded-[1.25rem] text-sm font-bold text-brand-text/75 hover:bg-rose-500/10 hover:text-rose-500 transition-all border border-transparent hover:border-rose-500/20"
-        >
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-          </svg>
-          Logout
-        </button>
+        <div className="pt-3 border-t border-brand-card/30 shrink-0">
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center gap-4 px-4 py-3 rounded-[1.25rem] text-sm font-bold text-brand-text/75 hover:bg-rose-500/10 hover:text-rose-500 transition-all border border-transparent hover:border-rose-500/20 cursor-pointer"
+          >
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            Logout
+          </button>
+        </div>
       </aside>
 
       {/* 2. MAIN WORKSPACE */}
-      <div className="flex-1 flex flex-col min-h-screen">
+      <div className="flex-1 flex flex-col h-screen overflow-hidden">
         
         {/* TOP HEADER */}
-        <header className="px-4 md:px-10 h-20 md:h-24 flex items-center justify-between border-b border-brand-card/10 md:border-none">
+        <header className="px-4 md:px-10 h-16 md:h-20 flex items-center justify-between border-b border-brand-card/10 md:border-none shrink-0">
           <h2 className="text-xl md:text-3xl font-extrabold text-brand-text select-none truncate max-w-[150px] sm:max-w-none">
             {activeTab === 'dashboard' ? 'Welcome To Nexora Food' : 
              activeTab === 'food_order' ? 'Order Food' : 
@@ -791,7 +791,7 @@ export default function RootPage() {
         </header>
 
         {/* WORKSPACE CONTENT */}
-        <div className="flex-1 px-4 md:px-10 pb-28 md:pb-10 flex flex-col md:flex-row gap-6 md:gap-8">
+        <div className="flex-1 px-4 md:px-8 pb-28 md:pb-6 flex flex-col md:flex-row gap-6 md:gap-6 overflow-y-auto">
           
           {/* LEFT SUBPANEL: Catalog Cards Grid */}
           <div className="flex-1 flex flex-col space-y-8">
@@ -839,7 +839,7 @@ export default function RootPage() {
               <div className="space-y-8">
                 {/* Admin summary metrics */}
                 {user?.role.toUpperCase() === 'ADMIN' && adminSummary && (
-                  <div className="grid grid-cols-4 gap-6 animate-fade-in">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 animate-fade-in">
                     {[
                       { label: 'Total Revenue', value: `MMK ${(adminSummary.totalRevenue || 0).toLocaleString()}`, icon: '💰' },
                       { label: 'Orders Count', value: adminSummary.totalOrders || 0, icon: '📋' },
@@ -860,7 +860,7 @@ export default function RootPage() {
                 {/* Dashboard Grid matches UI_reference2.png (Full grid-cols-4 width) */}
                 <div className="space-y-4">
                   <h3 className="text-lg font-black text-brand-text pl-1">Menu Items</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6">
                     {paginatedDashboardProducts.map(p => (
                       <FoodCard key={p.id} product={p} onOrderClick={addToCart} />
                     ))}
@@ -878,7 +878,7 @@ export default function RootPage() {
               <div className="space-y-4">
                 <h3 className="text-lg font-black text-brand-text pl-1">Menu Items</h3>
                 {/* 3-column layout to fit the Cart sidebar */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
                   {paginatedDashboardProducts.map(p => (
                     <FoodCard key={p.id} product={p} onOrderClick={addToCart} />
                   ))}
@@ -2015,52 +2015,59 @@ function PaginationControls({
 // ============================================================================
 function FoodCard({ product, onOrderClick }: { product: Product; onOrderClick: (p: Product) => void }) {
   return (
-    <div className="bg-brand-sidebar/30 rounded-[2.5rem] p-5 shadow-sm hover:shadow-md border border-transparent hover:border-brand-primary/20 transition-all flex flex-col justify-between h-96 relative">
+    <div className="bg-brand-sidebar/30 rounded-[1.5rem] md:rounded-[2.5rem] p-3 md:p-5 shadow-sm hover:shadow-md border border-transparent hover:border-brand-primary/20 transition-all flex flex-col justify-between h-auto md:h-96 relative group">
       <div>
         {/* Product Image Container */}
-        <div className="w-full h-36 rounded-[2rem] overflow-hidden bg-brand-bg relative mb-4">
+        <div className="w-full h-28 md:h-36 rounded-[1.25rem] md:rounded-[2rem] overflow-hidden bg-brand-bg relative mb-3 md:mb-4">
           <img 
             src={product.imageUrl} 
             alt={product.name}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             onError={(e) => {
               // Fallback if Unsplash fails
               (e.target as any).style.display = 'none';
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/15 to-transparent"></div>
+          {/* Mobile quick-add floating button */}
+          <button
+            onClick={() => onOrderClick(product)}
+            className="md:hidden absolute top-2 right-2 w-8 h-8 rounded-full bg-brand-primary/90 backdrop-blur-sm text-white flex items-center justify-center font-bold text-base shadow-lg active:scale-90 transition-transform cursor-pointer"
+          >
+            +
+          </button>
         </div>
 
         {/* Star Rating Layout (Dynamic based on order sales popularity) */}
         <div className="flex gap-0.5 text-brand-primary select-none px-1">
           {Array.from({ length: product.rating || 3 }).map((_, i) => (
-            <span key={i} className="text-xs">★</span>
+            <span key={i} className="text-[10px] md:text-xs">★</span>
           ))}
           {Array.from({ length: 5 - (product.rating || 3) }).map((_, i) => (
-            <span key={i} className="text-xs opacity-35">★</span>
+            <span key={i} className="text-[10px] md:text-xs opacity-35">★</span>
           ))}
         </div>
 
         {/* Card Metadata */}
-        <div className="mt-2.5 px-1">
-          <h4 className="text-sm font-black text-brand-text truncate leading-snug">{product.name}</h4>
-          <p className="text-[10px] font-bold text-brand-primary mt-1">
+        <div className="mt-1.5 md:mt-2.5 px-1">
+          <h4 className="text-xs md:text-sm font-black text-brand-text truncate leading-snug">{product.name}</h4>
+          <p className="text-[10px] font-bold text-brand-primary mt-0.5 md:mt-1">
             MMK - {Number(product.price).toLocaleString()}
           </p>
         </div>
       </div>
 
-      {/* Buttons Pill */}
-      <div className="mt-5 flex gap-2 items-center w-full px-1">
+      {/* Buttons - Desktop full, Mobile compact */}
+      <div className="mt-3 md:mt-5 flex gap-2 items-center w-full px-1">
         <button
           onClick={() => onOrderClick(product)}
-          className="flex-1 bg-brand-primary hover:bg-brand-primary/90 text-white text-[11px] font-extrabold py-3 px-5 rounded-full transition-all shadow-sm cursor-pointer select-none"
+          className="flex-1 bg-brand-primary hover:bg-brand-primary/90 text-white text-[10px] md:text-[11px] font-extrabold py-2.5 md:py-3 px-3 md:px-5 rounded-full transition-all shadow-sm cursor-pointer select-none active:scale-95"
         >
           Order Now
         </button>
         <button
           onClick={() => onOrderClick(product)}
-          className="w-9.5 h-9.5 rounded-full bg-brand-primary hover:bg-brand-primary/90 text-white flex items-center justify-center font-bold text-lg transition-all shadow-sm cursor-pointer select-none"
+          className="hidden md:flex w-9.5 h-9.5 rounded-full bg-brand-primary hover:bg-brand-primary/90 text-white items-center justify-center font-bold text-lg transition-all shadow-sm cursor-pointer select-none"
         >
           +
         </button>
