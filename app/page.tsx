@@ -505,65 +505,147 @@ export default function RootPage() {
   // Unauthenticated Login
   if (!token) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-brand-bg px-6 py-12 transition-colors duration-300">
-        <div className="w-full max-w-md bg-white dark:bg-brand-sidebar rounded-[2.5rem] border border-brand-card/30 shadow-2xl p-8">
-          <div className="text-center mb-8">
-            <h2 className="text-4xl font-black text-brand-primary tracking-tight">Nexora<span className="text-brand-text">.</span></h2>
-            <p className="text-xs text-brand-text/75 mt-1 font-bold uppercase tracking-wider">POS Suite Access</p>
+      <div className="min-h-screen flex bg-brand-bg transition-colors duration-300">
+        {/* Left Panel: Graphic & Brand Vibe (visible on large screen) */}
+        <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-zinc-950 flex-col justify-between p-12 shrink-0">
+          {/* Background image with overlay */}
+          <div 
+            className="absolute inset-0 bg-cover bg-center opacity-60 mix-blend-luminosity scale-105 transition-transform duration-10000 ease-out hover:scale-100"
+            style={{ backgroundImage: `url('/login_bg.png')` }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-tr from-brand-primary/95 via-zinc-950/85 to-zinc-950/40" />
+          
+          {/* Brand/logo top left */}
+          <div className="relative z-10">
+            <h1 className="text-3xl font-black text-white tracking-tight flex items-center gap-2 select-none">
+              <span className="bg-brand-active text-brand-primary w-8.5 h-8.5 rounded-xl flex items-center justify-center font-black text-lg shadow-md">N</span>
+              Nexora<span className="text-brand-active">.</span>
+            </h1>
+          </div>
+          
+          {/* Inspirational block at bottom left */}
+          <div className="relative z-10 max-w-lg space-y-6">
+            <h2 className="text-4xl font-black text-white leading-tight tracking-tight">
+              Culinary workflow management, streamlined.
+            </h2>
+            <p className="text-sm text-white/70 leading-relaxed font-medium">
+              Nexora POS brings speed, intelligence, and beautiful design to food service operations. Manage orders, orchestrate kitchen display workflows, and analyze live revenue data in one cohesive workspace.
+            </p>
+            <div className="flex items-center gap-4 pt-2">
+              <div className="flex -space-x-2 select-none">
+                <div className="w-8 h-8 rounded-full border-2 border-zinc-950 bg-brand-primary flex items-center justify-center text-[10px] text-white font-bold">AD</div>
+                <div className="w-8 h-8 rounded-full border-2 border-zinc-950 bg-brand-active flex items-center justify-center text-[10px] text-brand-primary font-bold">ST</div>
+                <div className="w-8 h-8 rounded-full border-2 border-zinc-950 bg-brand-text flex items-center justify-center text-[10px] text-white font-bold">KI</div>
+              </div>
+              <span className="text-xs text-white/50 font-bold tracking-wider uppercase">Multi-role enabled POS suite</span>
+            </div>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-6">
-            <div>
-              <label className="block text-xs font-bold text-brand-primary uppercase tracking-wider mb-2">Email</label>
-              <input 
-                type="email" 
-                required
-                placeholder="admin@food.co"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-2xl border border-brand-card bg-brand-bg text-brand-text focus:outline-none focus:ring-2 focus:ring-brand-primary/40 font-semibold"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-brand-primary uppercase tracking-wider mb-2">Password</label>
-              <input 
-                type="password" 
-                required
-                placeholder="••••••••"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-2xl border border-brand-card bg-brand-bg text-brand-text focus:outline-none focus:ring-2 focus:ring-brand-primary/40 font-semibold"
-              />
-            </div>
-
-            {error && (
-              <div className="p-3 text-xs font-bold text-rose-500 bg-rose-500/10 border border-rose-500/20 rounded-xl">
-                ⚠️ {error}
-              </div>
-            )}
-
-            <button 
-              type="submit"
-              disabled={loading}
-              className="w-full py-4 bg-brand-primary hover:bg-brand-primary/90 text-white font-bold rounded-2xl shadow-lg transition-colors flex items-center justify-center disabled:opacity-50"
-            >
-              {loading ? (
-                <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-              ) : 'Sign In'}
-            </button>
-          </form>
-
-          <div className="mt-8 border-t border-brand-card/30 pt-4 text-center space-y-1">
-            <p className="text-[11px] text-brand-text/75 font-semibold">
-              Admin Login: <strong className="text-brand-primary">admin@food.co</strong> / <strong className="text-brand-primary">admin123</strong>
-            </p>
-            <p className="text-[11px] text-brand-text/75 font-semibold">
-              Staff Login: <strong className="text-brand-primary">staff@food.co</strong> / <strong className="text-brand-primary">staff123</strong>
-            </p>
+          {/* Footer info */}
+          <div className="relative z-10 text-xs text-white/45 font-medium select-none">
+            © {new Date().getFullYear()} Nexora Inc. All rights reserved.
           </div>
         </div>
 
+        {/* Right Panel: Login Form (100% on mobile, 50% on large screen) */}
+        <div className="w-full lg:w-1/2 flex items-center justify-center px-6 py-12 md:px-16 lg:px-24">
+          <div className="w-full max-w-md space-y-8">
+            <div className="text-left space-y-2">
+              {/* Show mobile branding only */}
+              <div className="lg:hidden mb-6">
+                <h1 className="text-3xl font-black text-brand-text tracking-tight flex items-center gap-2">
+                  <span className="bg-brand-primary text-white w-8 h-8 rounded-xl flex items-center justify-center font-bold text-lg shadow-md">N</span>
+                  Nexora<span className="text-brand-primary">.</span>
+                </h1>
+              </div>
+              <h2 className="text-3xl font-black text-brand-text tracking-tight">Sign in to POS</h2>
+              <p className="text-xs font-semibold text-brand-text/60 uppercase tracking-widest">Access your dashboard & operations</p>
+            </div>
+
+            <form onSubmit={handleLogin} className="space-y-5">
+              <div>
+                <label className="block text-xs font-black text-brand-text/75 uppercase tracking-wider mb-2">Email Address</label>
+                <input 
+                  type="email" 
+                  required
+                  placeholder="admin@food.co"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  className="w-full px-4 py-3.5 rounded-2xl border border-brand-active bg-brand-card text-brand-text focus:outline-none focus:ring-2 focus:ring-brand-primary/30 font-semibold transition-all shadow-inner"
+                />
+              </div>
+
+              <div>
+                <div className="flex justify-between items-center mb-2">
+                  <label className="block text-xs font-black text-brand-text/75 uppercase tracking-wider">Password</label>
+                  <span className="text-xs font-bold text-brand-primary hover:underline cursor-pointer select-none">Forgot password?</span>
+                </div>
+                <input 
+                  type="password" 
+                  required
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
+                  className="w-full px-4 py-3.5 rounded-2xl border border-brand-active bg-brand-card text-brand-text focus:outline-none focus:ring-2 focus:ring-brand-primary/30 font-semibold transition-all shadow-inner"
+                />
+              </div>
+
+              {error && (
+                <div className="p-3 text-xs font-bold text-rose-500 bg-rose-500/10 border border-rose-500/20 rounded-xl flex items-center gap-2 animate-toast">
+                  <span>⚠️</span>
+                  <span>{error}</span>
+                </div>
+              )}
+
+              <button 
+                type="submit"
+                disabled={loading}
+                className="w-full py-4 bg-brand-primary hover:bg-brand-primary/95 text-white font-bold rounded-2xl shadow-md hover:shadow-lg active:scale-[0.98] transition-all flex items-center justify-center disabled:opacity-50 select-none cursor-pointer"
+              >
+                {loading ? (
+                  <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                ) : 'Sign In'}
+              </button>
+            </form>
+
+            {/* Quick Login Section (Extremely Premium Helper Card) */}
+            <div className="p-5 bg-brand-card/35 border border-brand-card/50 rounded-3xl space-y-3 shadow-sm">
+              <div className="flex items-center gap-2">
+                <span className="text-sm">⚡</span>
+                <h3 className="text-xs font-black text-brand-text uppercase tracking-widest">Quick Demo Login</h3>
+              </div>
+              <p className="text-[10px] text-brand-text/60 font-semibold leading-relaxed">Click below to instantly populate credentials for local or testing environment:</p>
+              <div className="grid grid-cols-2 gap-3">
+                <button 
+                  type="button"
+                  onClick={() => {
+                    setEmail('admin@food.co');
+                    setPassword('admin123');
+                  }}
+                  className="px-3 py-2.5 bg-brand-sidebar hover:bg-brand-active/40 text-brand-text text-xs font-bold rounded-xl border border-brand-active transition-all text-center cursor-pointer select-none active:scale-[0.97]"
+                >
+                  👑 Admin POS
+                </button>
+                <button 
+                  type="button"
+                  onClick={() => {
+                    setEmail('staff@food.co');
+                    setPassword('staff123');
+                  }}
+                  className="px-3 py-2.5 bg-brand-sidebar hover:bg-brand-active/40 text-brand-text text-xs font-bold rounded-xl border border-brand-active transition-all text-center cursor-pointer select-none active:scale-[0.97]"
+                >
+                  💼 Staff POS
+                </button>
+              </div>
+            </div>
+
+            <div className="text-center select-none">
+              <p className="text-xs text-brand-text/40 font-semibold uppercase tracking-widest">Powered by Nexora POS v1.0.0</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Notifications toast */}
         {notification && (
           <div className={`fixed top-6 right-6 z-50 flex items-center gap-3 px-5 py-4 rounded-2xl shadow-xl border animate-toast max-w-sm transition-all duration-300 ${
             notification.type === 'error' 
