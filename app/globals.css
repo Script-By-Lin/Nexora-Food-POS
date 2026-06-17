@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3f8ee;
+  --foreground: #49563c;
+  --color-brand-bg: #f3f8ee;
+  --color-brand-sidebar: #e1ecd3;
+  --color-brand-active: #cee1ba;
+  --color-brand-primary: #708055;
+  --color-brand-card: #e2edd4;
+  --color-brand-text: #49563c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-bg: var(--color-brand-bg);
+  --color-brand-sidebar: var(--color-brand-sidebar);
+  --color-brand-active: var(--color-brand-active);
+  --color-brand-primary: var(--color-brand-primary);
+  --color-brand-card: var(--color-brand-card);
+  --color-brand-text: var(--color-brand-text);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* Global input field styling matching Nexora color scheme */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+  background-color: var(--color-brand-card) !important;
+  color: var(--color-brand-text) !important;
+  border: 1.5px solid var(--color-brand-active) !important;
+  border-radius: 0.75rem !important; /* smooth rounded corners */
+  transition: all 0.2s ease-in-out;
+}
+
+input[type="text"]::placeholder,
+input[type="number"]::placeholder,
+input[type="email"]::placeholder,
+input[type="password"]::placeholder,
+textarea::placeholder {
+  color: var(--color-brand-text);
+  opacity: 0.5;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--color-brand-primary) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(112, 128, 85, 0.2) !important;
+}
+
+
+/* Custom Scrollbar Styles using specified palette */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #E7F5DC;
+  border: 1.5px solid #CFE1B9;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #98A77C;
+  border-radius: 9999px;
+  border: 2.5px solid #E7F5DC;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #728156;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Cross-browser support for Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #98A77C #E7F5DC;
+}
+
+/* Utility to hide scrollbars where requested (e.g. category pill slider) */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Custom Notification Toast Animation */
+@keyframes slideIn {
+  from {
+    transform: translateY(-1rem) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+.animate-toast {
+  animation: slideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+

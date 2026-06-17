@@ -1,0 +1,157 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum OrderStatus {
+  PENDING
+  PREPARING
+  READY
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  DIGITAL_WALLET
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+}
+
+model Role {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique // ADMIN, CASHIER, KITCHEN_STAFF, CUSTOMER
+  description String?
+  users       User[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  name         String
+  roleId       Int
+  role         Role     @relation(fields: [roleId], references: [id])
+  orders       Order[]  @relation("CustomerOrders")
+  takenOrders  Order[]  @relation("CashierOrders")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Category {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique
+  description String?
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Product {
+  id          Int                 @id @default(autoincrement())
+  name        String
+  description String?
+  price       Decimal             @db.Decimal(10, 2)
+  imageUrl    String?
+  categoryId  Int
+  category    Category            @relation(fields: [categoryId], references: [id])
+  isAvailable Boolean             @default(true)
+  orderItems  OrderItem[]
+  ingredients ProductIngredient[]
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+}
+
+model Supplier {
+  id          Int         @id @default(autoincrement())
+  name        String
+  contactName String?
+  phone       String?
+  email       String?
+  address     String?
+  inventory   Inventory[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model Inventory {
+  id                 Int                 @id @default(autoincrement())
+  name               String              @unique
+  quantity           Float               @default(0)
+  unit               String              // e.g. "kg", "pcs", "liters"
+  reorderLevel       Float               @default(0)
+  supplierId         Int?
+  supplier           Supplier?           @relation(fields: [supplierId], references: [id])
+  productIngredients ProductIngredient[]
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+}
+
+model ProductIngredient {
+  id             Int       @id @default(autoincrement())
+  productId      Int
+  product        Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  inventoryId    Int
+  inventory      Inventory @relation(fields: [inventoryId], references: [id], onDelete: Cascade)
+  quantityNeeded Float     // Amount of ingredient needed for 1 unit of product
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@unique([productId, inventoryId])
+}
+
+model Order {
+  id             Int           @id @default(autoincrement())
+  orderNumber    String        @unique // e.g. "ORD-16298382"
+  userId         Int?          // Optional: client/customer
+  user           User?         @relation("CustomerOrders", fields: [userId], references: [id])
+  customerName   String?       // For guest checkout
+  cashierId      Int?          // Cashier who handled POS order
+  cashier        User?         @relation("CashierOrders", fields: [cashierId], references: [id])
+  status         OrderStatus   @default(PENDING)
+  totalAmount    Decimal       @db.Decimal(10, 2)
+  taxAmount      Decimal       @db.Decimal(10, 2)
+  discountAmount Decimal       @db.Decimal(10, 2) @default(0)
+  paymentMethod  PaymentMethod
+  paymentStatus  PaymentStatus @default(PENDING)
+  orderItems     OrderItem[]
+  payments       Payment[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model OrderItem {
+  id        Int      @id @default(autoincrement())
+  orderId   Int
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId Int
+  product   Product  @relation(fields: [productId], references: [id])
+  quantity  Int
+  unitPrice Decimal  @db.Decimal(10, 2)
+  notes     String?  // e.g. "no onion"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Payment {
+  id            Int           @id @default(autoincrement())
+  orderId       Int
+  order         Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  amount        Decimal       @db.Decimal(10, 2)
+  method        PaymentMethod
+  status        PaymentStatus
+  transactionId String?       // External payment gateway ref if any
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
