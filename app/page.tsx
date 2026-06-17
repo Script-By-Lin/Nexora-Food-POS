@@ -749,15 +749,15 @@ export default function RootPage() {
       <div className="flex-1 flex flex-col h-screen overflow-hidden">
         
         {/* TOP HEADER */}
-        <header className="px-4 md:px-10 h-16 md:h-20 flex items-center justify-between border-b border-brand-card/10 md:border-none shrink-0">
-          <h2 className="text-xl md:text-3xl font-extrabold text-brand-text select-none truncate max-w-[150px] sm:max-w-none">
+        <header className="px-4 md:px-10 h-14 md:h-20 flex items-center justify-between border-b border-brand-card/10 md:border-none shrink-0 gap-2">
+          <h2 className="text-base sm:text-xl md:text-3xl font-extrabold text-brand-text select-none truncate min-w-0 flex-shrink">
             {activeTab === 'dashboard' ? 'Welcome To Nexora Food' : 
              activeTab === 'food_order' ? 'Order Food' : 
              activeTab === 'history' ? 'Kitchen Queue Board' : 
              activeTab.replace('_', ' ').replace(/\b\w/g, c => c.toUpperCase())}
           </h2>
 
-          <div className="flex items-center gap-3 md:gap-6">
+          <div className="flex items-center gap-2 md:gap-6 flex-shrink-0">
             {/* Search Pill */}
             <div className="relative">
               <input
@@ -765,9 +765,9 @@ export default function RootPage() {
                 placeholder="Search..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full max-w-[130px] sm:max-w-xs md:w-80 pl-9 md:pl-12 pr-4 md:pr-6 py-2 md:py-3.5 rounded-full bg-brand-sidebar/45 text-brand-text placeholder-brand-text/60 text-xs font-bold focus:outline-none border border-transparent focus:border-brand-primary/20 transition-all shadow-inner"
+                className="w-[110px] sm:max-w-xs md:w-80 pl-8 md:pl-12 pr-3 md:pr-6 py-2 md:py-3.5 rounded-full bg-brand-sidebar/45 text-brand-text placeholder-brand-text/60 text-xs font-bold focus:outline-none border border-transparent focus:border-brand-primary/20 transition-all shadow-inner"
               />
-              <svg className="w-3.5 h-3.5 text-brand-text/60 absolute left-3 md:left-4.5 top-3 md:top-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <svg className="w-3.5 h-3.5 text-brand-text/60 absolute left-2.5 md:left-4.5 top-2.5 md:top-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             </div>
@@ -971,7 +971,7 @@ export default function RootPage() {
             {activeTab === 'bills' && (
               <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 w-full animate-fade-in flex-1">
                 {/* Left Side: Orders list */}
-                <div className="flex-1 bg-brand-card/15 rounded-[2.5rem] p-6 border border-brand-card/30 flex flex-col min-h-0">
+                <div className="flex-1 bg-brand-card/15 rounded-[1.5rem] md:rounded-[2.5rem] p-4 md:p-6 border border-brand-card/30 flex flex-col min-h-0">
                   <h3 className="text-lg font-black text-brand-text mb-4">Bills Ledger</h3>
                   <div className="space-y-4 overflow-y-auto pr-1 flex-1 scrollbar-thin">
                     {orders.length === 0 ? (
@@ -1024,7 +1024,7 @@ export default function RootPage() {
                 </div>
 
                 {/* Right Side: Selected Order Actions */}
-                <div className="w-full lg:w-96 bg-brand-sidebar/35 rounded-[2.5rem] p-6 border border-brand-card/30 flex flex-col gap-6 lg:sticky lg:top-28 h-auto lg:h-[calc(100vh-12rem)] overflow-y-auto scrollbar-thin">
+                <div className="w-full lg:w-96 bg-brand-sidebar/35 rounded-[1.5rem] md:rounded-[2.5rem] p-4 md:p-6 border border-brand-card/30 flex flex-col gap-6 lg:sticky lg:top-28 h-auto lg:h-[calc(100vh-12rem)] overflow-y-auto scrollbar-thin">
                   {selectedOrder ? (
                     <div className="space-y-5">
                       <div className="border-b border-brand-card/25 pb-3">
@@ -1182,11 +1182,11 @@ export default function RootPage() {
             {/* Settings View */}
             {activeTab === 'settings' && (
               <div className="w-full space-y-6 animate-fade-in flex flex-col">
-                <div className="flex justify-between items-center border-b border-brand-card/30 pb-4">
-                  <h3 className="text-lg font-black text-brand-text">Control Center (Admin Settings)</h3>
+                <div className="flex flex-col md:flex-row md:justify-between md:items-center border-b border-brand-card/30 pb-4 gap-3">
+                  <h3 className="text-base md:text-lg font-black text-brand-text shrink-0">Control Center (Admin Settings)</h3>
                   
                   {/* Settings sub navigation */}
-                  <div className="flex gap-1.5 bg-brand-sidebar/40 p-1 rounded-xl">
+                  <div className="flex gap-1.5 bg-brand-sidebar/40 p-1 rounded-xl overflow-x-auto scrollbar-none -mx-1 px-1">
                     {[
                       { id: 'products', label: 'Products', roles: ['ADMIN', 'STAFF'] },
                       { id: 'categories', label: 'Categories', roles: ['ADMIN', 'STAFF'] },
@@ -1197,7 +1197,7 @@ export default function RootPage() {
                       <button
                         key={sub.id}
                         onClick={() => setSettingsSubTab(sub.id)}
-                        className={`px-4 py-2 rounded-lg text-xs font-black transition-all cursor-pointer ${
+                        className={`px-4 py-2 rounded-lg text-xs font-black transition-all cursor-pointer whitespace-nowrap flex-shrink-0 ${
                           settingsSubTab === sub.id
                             ? 'bg-brand-active text-brand-text shadow-sm shadow-brand-text/5'
                             : 'text-brand-text/75 hover:bg-brand-active/20'
@@ -1213,7 +1213,7 @@ export default function RootPage() {
                 {settingsSubTab === 'products' && (
                   <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 w-full">
                     {/* Left: Products list */}
-                    <div className="flex-1 bg-brand-card/15 rounded-[2.5rem] p-6 border border-brand-card/30 flex flex-col">
+                    <div className="flex-1 bg-brand-card/15 rounded-[1.5rem] md:rounded-[2.5rem] p-4 md:p-6 border border-brand-card/30 flex flex-col">
                       <h4 className="text-xs font-black uppercase text-brand-text/60 tracking-wider mb-4">Catalog Products</h4>
                       <div className="space-y-3 overflow-y-auto max-h-[60vh] pr-1 scrollbar-thin">
                         {paginatedSettingsProducts.map(p => (
@@ -1259,7 +1259,7 @@ export default function RootPage() {
 
 
                     {/* Right: Product Form */}
-                    <div className="w-full lg:w-96 bg-brand-sidebar/30 rounded-[2.5rem] p-6 border border-brand-card/30 h-fit">
+                    <div className="w-full lg:w-96 bg-brand-sidebar/30 rounded-[1.5rem] md:rounded-[2.5rem] p-4 md:p-6 border border-brand-card/30 h-fit">
                       <h4 className="text-sm font-black text-brand-text mb-4">
                         Add New Product
                       </h4>
@@ -1392,7 +1392,7 @@ export default function RootPage() {
                 {/* Sub Tab: Categories */}
                 {settingsSubTab === 'categories' && (
                   <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 w-full">
-                    <div className="flex-1 bg-brand-card/15 rounded-[2.5rem] p-6 border border-brand-card/30 flex flex-col">
+                    <div className="flex-1 bg-brand-card/15 rounded-[1.5rem] md:rounded-[2.5rem] p-4 md:p-6 border border-brand-card/30 flex flex-col">
                       <h4 className="text-xs font-black uppercase text-brand-text/60 tracking-wider mb-4">Categories</h4>
                       <div className="space-y-3 overflow-y-auto max-h-[60vh] pr-1 scrollbar-thin">
                         {paginatedCategories.map(c => (
@@ -1430,7 +1430,7 @@ export default function RootPage() {
                     </div>
 
 
-                    <div className="w-full lg:w-96 bg-brand-sidebar/30 rounded-[2.5rem] p-6 border border-brand-card/30 h-fit">
+                    <div className="w-full lg:w-96 bg-brand-sidebar/30 rounded-[1.5rem] md:rounded-[2.5rem] p-4 md:p-6 border border-brand-card/30 h-fit">
                       <h4 className="text-sm font-black text-brand-text mb-4">Add New Category</h4>
                       <form
                         onSubmit={async (e) => {
@@ -1484,7 +1484,7 @@ export default function RootPage() {
                 {/* Sub Tab: Inventory */}
                 {settingsSubTab === 'inventory' && (
                   <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 w-full">
-                    <div className="flex-1 bg-brand-card/15 rounded-[2.5rem] p-6 border border-brand-card/30 flex flex-col">
+                    <div className="flex-1 bg-brand-card/15 rounded-[1.5rem] md:rounded-[2.5rem] p-4 md:p-6 border border-brand-card/30 flex flex-col">
                       <h4 className="text-xs font-black uppercase text-brand-text/60 tracking-wider mb-4">Raw Ingredient Inventory</h4>
                       <div className="space-y-3 overflow-y-auto max-h-[60vh] pr-1 scrollbar-thin">
                         {paginatedInventory.map(item => {
@@ -1550,7 +1550,7 @@ export default function RootPage() {
                     </div>
 
 
-                    <div className="w-full lg:w-96 bg-brand-sidebar/30 rounded-[2.5rem] p-6 border border-brand-card/30 h-fit">
+                    <div className="w-full lg:w-96 bg-brand-sidebar/30 rounded-[1.5rem] md:rounded-[2.5rem] p-4 md:p-6 border border-brand-card/30 h-fit">
                       <h4 className="text-sm font-black text-brand-text mb-4">
                         {inventoryForm.id ? 'Edit Inventory Item' : 'Add Inventory Item'}
                       </h4>
@@ -1661,7 +1661,7 @@ export default function RootPage() {
                 {/* Sub Tab: Suppliers */}
                 {settingsSubTab === 'suppliers' && (
                   <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 w-full">
-                    <div className="flex-1 bg-brand-card/15 rounded-[2.5rem] p-6 border border-brand-card/30 flex flex-col">
+                    <div className="flex-1 bg-brand-card/15 rounded-[1.5rem] md:rounded-[2.5rem] p-4 md:p-6 border border-brand-card/30 flex flex-col">
                       <h4 className="text-xs font-black uppercase text-brand-text/60 tracking-wider mb-4">Suppliers</h4>
                       <div className="space-y-3 overflow-y-auto max-h-[60vh] pr-1 scrollbar-thin">
                         {paginatedSuppliers.map(s => (
@@ -1698,7 +1698,7 @@ export default function RootPage() {
                     </div>
 
 
-                    <div className="w-full lg:w-96 bg-brand-sidebar/30 rounded-[2.5rem] p-6 border border-brand-card/30 h-fit">
+                    <div className="w-full lg:w-96 bg-brand-sidebar/30 rounded-[1.5rem] md:rounded-[2.5rem] p-4 md:p-6 border border-brand-card/30 h-fit">
                       <h4 className="text-sm font-black text-brand-text mb-4">Add New Supplier</h4>
                       <form
                         onSubmit={async (e) => {
@@ -1760,7 +1760,7 @@ export default function RootPage() {
 
                 {/* Sub Tab: Users & Roles */}
                 {settingsSubTab === 'users' && (
-                  <div className="bg-brand-card/15 rounded-[2.5rem] p-6 border border-brand-card/30 flex flex-col w-full">
+                  <div className="bg-brand-card/15 rounded-[1.5rem] md:rounded-[2.5rem] p-4 md:p-6 border border-brand-card/30 flex flex-col w-full">
                     <h4 className="text-xs font-black uppercase text-brand-text/60 tracking-wider mb-4">POS Users List</h4>
                     <div className="overflow-x-auto">
                       <table className="w-full text-left border-collapse text-xs">
@@ -1840,7 +1840,7 @@ export default function RootPage() {
 
           {/* 3. RIGHT CART SIDEBAR (Replicates Cart layout of UI_Reference1.png) */}
           {activeTab === 'food_order' && (
-            <div className="w-full md:w-80 bg-brand-sidebar/30 p-6 rounded-[2.5rem] border border-brand-card/30 flex flex-col justify-between h-auto md:h-[calc(100vh-12rem)] md:sticky md:top-28 shadow-sm">
+            <div className="w-full md:w-80 bg-brand-sidebar/30 p-4 md:p-6 rounded-[1.5rem] md:rounded-[2.5rem] border border-brand-card/30 flex flex-col justify-between h-auto md:h-[calc(100vh-12rem)] md:sticky md:top-28 shadow-sm">
               <div className="space-y-6 flex-1 flex flex-col min-h-0">
                 <h3 className="text-xl font-black text-brand-text border-b border-brand-card/20 pb-3">Orders</h3>
 
